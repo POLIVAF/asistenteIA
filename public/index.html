@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Coding Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <h2>🤖 AI Assistant</h2>
+                <p>Dashboard interactivo</p>
+            </div>
+            
+            <div class="settings-group">
+                <h3>Modelo Preferido</h3>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="model" value="gemini" checked>
+                        <span>Gemini 2.5 Flash</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="model" value="groq">
+                        <span>Groq (Llama 3)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="sidebar-actions">
+                <button id="refreshBtn" class="btn primary-btn">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Actualizar Todo
+                </button>
+                <button id="toggleHistoryBtn" class="btn secondary-btn">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Ver Historial
+                </button>
+            </div>
+            
+            <p class="status-text" id="statusText">Listo.</p>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header glass-panel">
+                <h1 id="mainTitle">Conversación Actual</h1>
+            </header>
+            
+            <!-- Contenedor del Chat Principal -->
+            <div id="chatContainer" class="history-container scrollable-area">
+                <!-- Los mensajes se inyectarán aquí -->
+                <div class="welcome-message">
+                    <h3>¡Hola! Soy tu asistente IA</h3>
+                    <p>Puedes preguntarme lo que sea, o guardar cambios en tus archivos para que yo los revise automáticamente.</p>
+                </div>
+            </div>
+
+            <!-- Input de Chat -->
+            <div class="chat-input-wrapper glass-panel">
+                <textarea id="chatInput" placeholder="Escribe tu consulta aquí..." rows="1"></textarea>
+                <div class="chat-input-actions">
+                    <button id="micBtn" class="icon-btn" title="Dictado por voz">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                        </svg>
+                    </button>
+                    <button id="sendBtn" class="btn primary-btn small-btn">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                        </svg>
+                        Enviar
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
